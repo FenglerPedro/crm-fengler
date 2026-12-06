@@ -8,7 +8,7 @@ export default function RegisterPage(){
  const router=useRouter();const [company,setCompany]=useState("Imobiliária Horizonte");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [message,setMessage]=useState("");const [loading,setLoading]=useState(false);
  async function submit(e:FormEvent){e.preventDefault();setError("");setMessage("");setLoading(true);try{
   const supabase=createClient();window.localStorage.setItem("fengler-company-name",company);
-  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{company_name:company}}});
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{company_name:company},emailRedirectTo:window.location.origin}});
   if(error)throw error;
   if(data.session){const {error:workspaceError}=await supabase.rpc("create_real_estate_workspace",{company_name:company});if(workspaceError)throw workspaceError;router.push("/");router.refresh();}
   else{setMessage("Conta criada. Confirme seu e-mail e depois entre. Seu workspace será configurado no primeiro acesso.");}
