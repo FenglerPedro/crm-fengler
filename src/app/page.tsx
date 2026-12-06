@@ -47,7 +47,7 @@ export default function HomePage(){
  const [companyName,setCompanyName]=useState("Imobiliária Horizonte");
  const [mobileMenu,setMobileMenu]=useState(false);
 
- useEffect(()=>{const saved=window.localStorage.getItem("fengler-theme");const isDark=saved==="dark";setDark(isDark);document.documentElement.dataset.theme=isDark?"dark":"light";},[]);
+ useEffect(()=>{const saved=window.localStorage.getItem("fengler-theme");const isDark=saved==="dark";setDark(isDark);document.documentElement.dataset.theme=isDark?"dark":"light";const savedCompany=window.localStorage.getItem("fengler-company-name");if(savedCompany)setCompanyName(savedCompany);},[]);
  const toggleTheme=()=>{const next=!dark;setDark(next);document.documentElement.dataset.theme=next?"dark":"light";window.localStorage.setItem("fengler-theme",next?"dark":"light");};
 
  const loadData=useCallback(async()=>{
