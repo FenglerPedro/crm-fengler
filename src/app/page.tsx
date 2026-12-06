@@ -127,7 +127,7 @@ export default function HomePage(){
  const openDeals=deals.filter(d=>!["Fechado","won","lost","Perdido"].includes(d.stage));
  const totalPipeline=openDeals.reduce((sum,d)=>sum+Number(d.value||0),0);
  const segmentLabel:Record<string,string>={real_estate:"Imobiliária",restaurant:"Restaurante",automotive:"Automotivo",retail:"Varejo",services:"Serviços",other:"Empresa"};
- const isRealEstate=tenant.segment==="real_estate";
+ const isRealEstate=tenant?.segment==="real_estate";
  const heading:Record<Tab,string>={"Visão geral":"Acompanhe o desempenho da empresa.","Contatos":"Gerencie clientes e interessados.","Oportunidades":"Acompanhe negociações e próximas etapas.","Imóveis":isRealEstate?"Gerencie os imóveis disponíveis na carteira.":"Gerencie os itens do seu negócio.","Conversas":"Centralize o histórico de atendimento.","Catálogo":"Visualize o portfólio publicado.","Automações":"Configure os fluxos de atendimento e captação.","Configurações":"Preferências do workspace, site e da sua conta."};
 
  if(loading)return <div className="loading-screen"><div className="brand"><div className="brand-mark">f.</div> fengler<span style={{color:"#635bff"}}>.</span></div><div className="loading-line"/>Carregando seu workspace...</div>;
