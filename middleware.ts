@@ -7,7 +7,8 @@ export async function middleware(request: NextRequest) {
   cookies:{getAll(){return request.cookies.getAll();},setAll(cookies){cookies.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});cookies.forEach(({name,value,options})=>response.cookies.set(name,value,options));}}
  });
  const {data:{user}}=await supabase.auth.getUser();
- if(!user && !["/login","/cadastro"].includes(request.nextUrl.pathname)){const url=request.nextUrl.clone();url.pathname="/login";return NextResponse.redirect(url);}
+ const isPublicSite=request.nextUrl.pathname.startsWith("/site/");
+ if(!user && !isPublicSite && !["/login","/cadastro"].includes(request.nextUrl.pathname)){const url=request.nextUrl.clone();url.pathname="/login";return NextResponse.redirect(url);}
  if(user && request.nextUrl.pathname === "/login"){const url=request.nextUrl.clone();url.pathname="/";return NextResponse.redirect(url);}
  return response;
 }
