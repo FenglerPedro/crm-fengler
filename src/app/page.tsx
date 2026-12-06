@@ -74,10 +74,11 @@ export default function HomePage(){
     supabase.from("properties").select("*").eq("tenant_id",membership.tenant_id).order("created_at",{ascending:false}),
     supabase.from("contacts").select("*").eq("tenant_id",membership.tenant_id).order("created_at",{ascending:false}),
     supabase.from("deals").select("*,contacts(name)").eq("tenant_id",membership.tenant_id).order("created_at",{ascending:false}),
-    supabase.from("conversations").select("*,contacts(name)").eq("tenant_id",membership.tenant_id).order("created_at",{ascending:false})
+    supabase.from("conversations").select("*,contacts(name)").eq("tenant_id",membership.tenant_id).order("created_at",{ascending:false}),
+    supabase.from("catalog_items").select("*").eq("tenant_id",membership.tenant_id).order("created_at",{ascending:false})
    ]);
-   if(p.error)throw p.error;if(c.error)throw c.error;if(d.error)throw d.error;if(cv.error)throw cv.error;
-   setProperties((p.data||[]) as Property[]);setContacts((c.data||[]) as ContactRow[]);setDeals((d.data||[]) as Deal[]);setConversations((cv.data||[]) as Conversation[]);
+   if(p.error)throw p.error;if(c.error)throw c.error;if(d.error)throw d.error;if(cv.error)throw cv.error;if(ci.error)throw ci.error;
+   setProperties((p.data||[]) as Property[]);setCatalogItems((ci.data||[]) as CatalogItem[]);setContacts((c.data||[]) as ContactRow[]);setDeals((d.data||[]) as Deal[]);setConversations((cv.data||[]) as Conversation[]);
   }catch(e){setError(e instanceof Error?e.message:"Não foi possível carregar os dados.");}
   finally{setLoading(false);}
  },[router]);
