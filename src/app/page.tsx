@@ -76,7 +76,7 @@ export default function HomePage(){
  useEffect(()=>{loadData();},[loadData]);
 
  const notify=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(""),3200);};
- const createWorkspace=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError("");try{const {error}=await createClient().rpc("create_real_estate_workspace",{company_name:companyName});if(error)throw error;await loadData();notify("Workspace imobiliário criado.");}catch(e){setError(e instanceof Error?e.message:"Falha ao criar workspace.");}finally{setBusy(false);}};
+ const createWorkspace=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError("");try{const {error}=await createClient().rpc("create_real_estate_workspace",{company_name:companyName});if(error)throw error;await loadData();notify("Workspace imobiliário criado.");}catch(e){const message=e&&typeof e==="object"&&"message" in e?String((e as {message:unknown}).message):e instanceof Error?e.message:"Falha ao criar workspace.";setError(message);}finally{setBusy(false);}};
  const signOut=async()=>{await createClient().auth.signOut();router.replace("/login");router.refresh();};
  const openModal=(kind:"property"|"contact"|"deal",item?:Property|ContactRow)=>{setEditing(item||null);setModal(kind);};
  const saveRecord=async(e:FormEvent<HTMLFormElement>)=>{
