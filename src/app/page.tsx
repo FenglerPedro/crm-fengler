@@ -96,6 +96,11 @@ export default function HomePage(){
     const payload={tenant_id:tenant.id,title:String(fd.get("title")),property_type:String(fd.get("property_type")),transaction_type:String(fd.get("transaction_type")),price:Number(fd.get("price")||0),bedrooms:Number(fd.get("bedrooms")||0),bathrooms:Number(fd.get("bathrooms")||0),area_m2:fd.get("area_m2")?Number(fd.get("area_m2")):null,city:String(fd.get("city")||""),neighborhood:String(fd.get("neighborhood")||""),status:String(fd.get("status")||"available"),description:String(fd.get("description")||""),cover_image:String(fd.get("cover_image")||"")||null};
     const result=editing?await supabase.from("properties").update(payload).eq("id",editing.id):await supabase.from("properties").insert(payload);
     if(result.error)throw result.error;
+   }else if(modal==="catalog"){
+    const imageUrl=String(fd.get("image_url")||"");
+    const payload={tenant_id:tenant.id,name:String(fd.get("name")),description:String(fd.get("description")||""),item_type:String(fd.get("item_type")||"product"),price:fd.get("price")?Number(fd.get("price")):null,quantity:fd.get("quantity")?Number(fd.get("quantity")):null,status:String(fd.get("status")||"active"),images:imageUrl?[imageUrl]:[]};
+    const result=editing?await supabase.from("catalog_items").update(payload).eq("id",editing.id):await supabase.from("catalog_items").insert(payload);
+    if(result.error)throw result.error;
    }else if(modal==="contact"){
     const payload={tenant_id:tenant.id,name:String(fd.get("name")),email:String(fd.get("email")||""),phone:String(fd.get("phone")||""),source:String(fd.get("source")||"manual"),status:String(fd.get("status")||"new"),notes:String(fd.get("notes")||"")};
     const result=editing?await supabase.from("contacts").update(payload).eq("id",editing.id):await supabase.from("contacts").insert(payload);
